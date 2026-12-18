@@ -21,7 +21,11 @@ The results include linear masters in XISF format, low and high rejection maps, 
 - Node.js **26.13.1 or a newer Node 26 patch**, installed separately. The GenerateMasters update includes its supporting JavaScript libraries.
 - Sufficient free space for working images and final masters.
 
-**PixInsight 1.9.6 build 1718:** GenerateMasters 0.4.9 uses **ImageAnalysis** for frame measurement. Master creation, calibration, measurement, registration, local normalization, integration and rejection-aware 2× drizzle have passed a five-light synthetic test on macOS arm64. Drizzle retained the integration rejection counts and produced the expected doubled dimensions. Native Linux processing and a new full science-data acceptance run have not been tested. Earlier unvalidated 1.9.6 builds remain blocked; update PixInsight to build 1718.
+**GenerateMasters 0.4.13** adds PixInsight 1.9.6 Lockhart build 1725 to the runtime checks for ImageAnalysis, LocalNormalization and rejection-aware drizzle. Build 1723 keeps its previous measurement mode. Builds 1718, 1723 and 1725 are the supported 1.9.6 builds. Other processes still need to pass the installed host checks. Native processing on 1725 awaits confirmation. See the [official release notes](https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1725-released.36/).
+
+New measurements on build 1725 request the native trail detector. The **Trails** column appears when counts are available. A dash indicates an unavailable count. Positive counts enter flagged review. **Accept recommendations** retains a frame with only a trail warning. If two registration candidates score equally, fewer trails wins when all candidates have counts. A pinned reference takes precedence.
+
+In Blink, add just the prepared XISF copies without subfolders. On 1725, select one filter, inspect suggested rejections and use Hough or Ridgelet to check for trails. Move unwanted copies into **Rejected** or copy each reviewed frame into exactly one of **Approved** and **Rejected**. Reopen GenerateMasters and apply the matching option. Selecting a suggestion alone leaves your stack unchanged.
 
 ## Install and update
 
@@ -36,7 +40,7 @@ The results include linear masters in XISF format, low and high rejection maps, 
 4. Exit PixInsight, confirm installation of the downloaded update, and restart.
 5. Open **GenerateMasters** from the **Script** menu. If a supported Node.js 26 patch is not detected, select its executable under **Advanced**.
 
-Future versions arrive through the same **Check for Updates** command. After updating, close any open GenerateMasters dialog and reopen the updater-installed copy. Version 0.4.9 uses a new processing fingerprint for the ImageAnalysis contract, so an interrupted older run may require a fresh frame review; completed masters are retained. Current releases are unsigned, so PixInsight may ask you to confirm the download.
+Future versions arrive through the same **Check for Updates** command. After updating, close any open GenerateMasters dialog and reopen the updater-installed copy. Previously measured stages can resume without trail counts. For trail measurements on an existing project, use a separate new output folder. Current releases are unsigned, so PixInsight may ask you to confirm the download.
 
 The previous raw GitHub address also continues to work as a fallback:
 
