@@ -21,11 +21,15 @@ The results include linear masters in XISF format, low and high rejection maps, 
 - Node.js **26.13.1 or a newer Node 26 patch**, installed separately. The GenerateMasters update includes its supporting JavaScript libraries.
 - Sufficient free space for working images and final masters.
 
-**GenerateMasters 0.4.13** adds PixInsight 1.9.6 Lockhart build 1725 to the runtime checks for ImageAnalysis, LocalNormalization and rejection-aware drizzle. Build 1723 keeps its previous measurement mode. Builds 1718, 1723 and 1725 are the supported 1.9.6 builds. Other processes still need to pass the installed host checks. Native processing on 1725 awaits confirmation. See the [official release notes](https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1725-released.36/).
+**GenerateMasters 0.4.14** adds support for [PixInsight 1.9.6 Lockhart build 1727](https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1727-released.38/), including checks for native process constants and numeric settings. Builds 1718, 1723 and 1725 retain their previous processing paths. Automated tests and package checks passed. Live 1727 verification is pending.
 
-New measurements on build 1725 request the native trail detector. The **Trails** column appears when counts are available. A dash indicates an unavailable count. Positive counts enter flagged review. **Accept recommendations** retains a frame with only a trail warning. If two registration candidates score equally, fewer trails wins when all candidates have counts. A pinned reference takes precedence.
+In **Master acceptance** on 1727 you can inspect a detached copy with HDRMultiscaleTransform or LocalContrastTransformation when available. Choose **Open inspection copy**, then select **Linear** and **Real-Time Preview** in the native controls. Close the copy and resume GenerateMasters. The standard master and rejection maps inspection remains the default.
 
-In Blink, add just the prepared XISF copies without subfolders. On 1725, select one filter, inspect suggested rejections and use Hough or Ridgelet to check for trails. Move unwanted copies into **Rejected** or copy each reviewed frame into exactly one of **Approved** and **Rejected**. Reopen GenerateMasters and apply the matching option. Selecting a suggestion alone leaves your stack unchanged.
+New publications include Markdown reports. Use **Master-review.md** for filter totals and trail coverage, **Panel-review-*.md** for integration time across panels, and **Mosaic-review.md** for grid errors after stitching. Add them as document references alongside your image references in a PixInsight Library. Existing publications remain intact.
+
+New measurements on builds 1725 and 1727 request the native trail detector. The **Trails** column appears when counts are available. A dash indicates an unavailable count. Positive counts enter flagged review. **Accept recommendations** retains a frame with only a trail warning. If two registration candidates score equally, fewer trails wins when all candidates have counts. A pinned reference takes precedence.
+
+In Blink, add just the prepared XISF copies without subfolders. On 1725 and 1727, select one filter, inspect suggested rejections and use Hough or Ridgelet to check for trails. Move unwanted copies into **Rejected** or copy each reviewed frame into exactly one of **Approved** and **Rejected**. Reopen GenerateMasters and apply the matching option. Selecting a suggestion alone leaves your stack unchanged.
 
 ## Install and update
 
