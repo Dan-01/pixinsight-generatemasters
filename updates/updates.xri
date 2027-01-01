@@ -4,16 +4,16 @@
     <p>GenerateMasters native updates. Node.js 26.13.1 or a newer Node 26 patch required.</p>
   </description>
   <platform os="macosx" arch="noarch" version="1.9.4:1.9.99">
-    <package fileName="GenerateMasters-0.4.15-20270101164438.zip" sha1="828854f4ddee85978981950f7a2a4031ae7f64eb" type="script" releaseDate="20270101164438">
-      <title>GenerateMasters 0.4.15</title>
+    <package fileName="GenerateMasters-0.4.16-20270101164939.zip" sha1="96d96aa2cb1d3cad8abf47b581a2c2cdfaa17c4c" type="script" releaseDate="20270101164939">
+      <title>GenerateMasters 0.4.16</title>
       <description>
         <p>Generate calibrated, registered and integrated linear masters. Requires an external Node.js 26.13.1 or newer Node 26 executable.</p>
       </description>
     </package>
   </platform>
   <platform os="linux" arch="noarch" version="1.9.4:1.9.99">
-    <package fileName="GenerateMasters-0.4.15-20270101164438.zip" sha1="828854f4ddee85978981950f7a2a4031ae7f64eb" type="script" releaseDate="20270101164438">
-      <title>GenerateMasters 0.4.15</title>
+    <package fileName="GenerateMasters-0.4.16-20270101164939.zip" sha1="96d96aa2cb1d3cad8abf47b581a2c2cdfaa17c4c" type="script" releaseDate="20270101164939">
+      <title>GenerateMasters 0.4.16</title>
       <description>
         <p>Generate calibrated, registered and integrated linear masters. Requires an external Node.js 26.13.1 or newer Node 26 executable.</p>
       </description>
