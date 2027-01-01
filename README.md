@@ -21,15 +21,19 @@ The results include linear masters in XISF format, low and high rejection maps, 
 - Node.js **26.13.1 or a newer Node 26 patch**, installed separately. The GenerateMasters update includes its supporting JavaScript libraries.
 - Sufficient free space for working images and final masters.
 
-**GenerateMasters 0.4.14** adds support for [PixInsight 1.9.6 Lockhart build 1727](https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1727-released.38/), including checks for native process constants and numeric settings. Builds 1718, 1723 and 1725 retain their previous processing paths. Automated tests and package checks passed. Live 1727 verification is pending.
+**GenerateMasters 0.4.15** supports [PixInsight 1.9.6 Lockhart build 1729](https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1729-released.41/) with runtime checks for measurement, calibration, registration, local normalization, integration and optional drizzle. Earlier supported builds keep their existing paths. Native 1729 verification is pending.
 
-In **Master acceptance** on 1727 you can inspect a detached copy with HDRMultiscaleTransform or LocalContrastTransformation when available. Choose **Open inspection copy**, then select **Linear** and **Real-Time Preview** in the native controls. Close the copy and resume GenerateMasters. The standard master and rejection maps inspection remains the default.
+Install core builds separately. Run the updater from the installed PixInsight application. On 1729, use Blink automatic stretch for wide black margins and open Markdown reports through **File → Open Location**. Panel reports show the extra accepted lights needed to match the largest stack per filter and exposure. Check any missing FILTER entries against capture logs.
+
+After publishing a calibrated mosaic on 1729, optionally inspect a solved copy of one channel with **MultiscaleGradientCorrection** when available. Check MARS coverage and flux calibration before comparing gradients around empty corners. Close the copy without saving. No correction runs automatically.
+
+In **Master acceptance** on 1727 and 1729 you can inspect a detached copy with HDRMultiscaleTransform or LocalContrastTransformation when available. Choose **Open inspection copy**, then select **Linear** and **Real-Time Preview** in the native controls. Close the copy and resume GenerateMasters. The standard master and rejection maps inspection remains the default.
 
 New publications include Markdown reports. Use **Master-review.md** for filter totals and trail coverage, **Panel-review-*.md** for integration time across panels, and **Mosaic-review.md** for grid errors after stitching. Add them as document references alongside your image references in a PixInsight Library. Existing publications remain intact.
 
-New measurements on builds 1725 and 1727 request the native trail detector. The **Trails** column appears when counts are available. A dash indicates an unavailable count. Positive counts enter flagged review. **Accept recommendations** retains a frame with only a trail warning. If two registration candidates score equally, fewer trails wins when all candidates have counts. A pinned reference takes precedence.
+New measurements on builds 1725, 1727 and 1729 request the native trail detector. The **Trails** column appears when counts are available. A dash indicates an unavailable count. Positive counts enter flagged review. **Accept recommendations** retains a frame with only a trail warning. If two registration candidates score equally, fewer trails wins when all candidates have counts. A pinned reference takes precedence.
 
-In Blink, add just the prepared XISF copies without subfolders. On 1725 and 1727, select one filter, inspect suggested rejections and use Hough or Ridgelet to check for trails. Move unwanted copies into **Rejected** or copy each reviewed frame into exactly one of **Approved** and **Rejected**. Reopen GenerateMasters and apply the matching option. Selecting a suggestion alone leaves your stack unchanged.
+In Blink, add just the prepared XISF copies without subfolders. On 1725, 1727 and 1729, select one filter, inspect suggested rejections and use Hough or Ridgelet to check for trails. Move unwanted copies into **Rejected** or copy each reviewed frame into exactly one of **Approved** and **Rejected**. Reopen GenerateMasters and apply the matching option. Selecting a suggestion alone leaves your stack unchanged.
 
 ## Install and update
 
