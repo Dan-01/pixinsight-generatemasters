@@ -9,6 +9,7 @@ GenerateMasters turns astrophotography light frames and calibration frames into 
 - **Reuses or builds calibration masters:** uses matching existing master darks, or prepares calibration masters from compatible raw frames.
 - **Calibrates and reviews lights:** measures frame quality and lets you inspect and accept or exclude frames before integration.
 - **Aligns and stacks:** registers accepted lights to a common reference and integrates them into a master for each filter and exposure group.
+- **Combines bracketed exposures:** for a single target or each mosaic panel, HDRComposition combines matching long and short masters by filter and scale. Review the linear result and masks before saving. If a short master is missing from an expected bracket, GenerateMasters flags the gap and keeps the long master. Clear **Combine multiple exposure lengths with HDRComposition** to keep separate stacks.
 - **Supports optional 2× drizzle:** produces masters at twice the width and height, with normal masters retained for comparison, when supported by your PixInsight build.
 - **Resumes interrupted work:** keeps processing records and verifies completed stages so a resumed run can reuse valid results.
 
@@ -21,7 +22,7 @@ The results include linear masters in XISF format, low and high rejection maps, 
 - Node.js **26.13.1 or a newer Node 26 patch**, installed separately. The GenerateMasters update includes its supporting JavaScript libraries.
 - Sufficient free space for working images and final masters.
 
-**GenerateMasters 0.4.16** adds PixInsight 1.9.6 build 1730 to the supported builds alongside [PixInsight 1.9.6 Lockhart build 1729](https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1729-released.41/) with runtime checks for measurement, calibration, registration, local normalization, integration and optional drizzle. Earlier supported builds keep their existing paths. Native verification on 1729 and 1730 is pending. If you have build 1730, update from 0.4.15 before starting a run.
+**GenerateMasters 0.4.18** shows the installed version beside GenerateMasters in the main window and in the Process Console. It supports PixInsight 1.9.6 build 1730 alongside [PixInsight 1.9.6 Lockhart build 1729](https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1729-released.41/) with runtime checks for measurement, calibration, registration, local normalization, integration and optional drizzle. Earlier supported builds keep their existing paths. Native verification on 1729 and 1730 is pending. For bracketed exposures, include matching darks for each exposure length.
 
 Install core builds separately. Run the updater from the installed PixInsight application. On 1729 or 1730, use Blink automatic stretch for wide black margins and open Markdown reports through **File → Open Location**. Panel reports show the extra accepted lights needed to match the largest stack per filter and exposure. Check any missing FILTER entries against capture logs.
 
@@ -46,7 +47,7 @@ In Blink, add just the prepared XISF copies without subfolders. On 1725, 1727, 1
 
 3. Choose **Resources → Updates → Check for Updates** and apply GenerateMasters.
 4. Exit PixInsight, confirm installation of the downloaded update, and restart.
-5. Open **GenerateMasters** from the **Script** menu. If a supported Node.js 26 patch is not detected, select its executable under **Advanced**.
+5. Open **GenerateMasters** from the **Script** menu. Confirm that the main window and Process Console show **GenerateMasters v0.4.18**. If a supported Node.js 26 patch is not detected, select its executable under **Advanced**.
 
 Future versions arrive through the same **Check for Updates** command. After updating, close any open GenerateMasters dialog and reopen the updater-installed copy. Previously measured stages can resume without trail counts. For trail measurements on an existing project, use a separate new output folder. Current releases are unsigned, so PixInsight may ask you to confirm the download.
 
